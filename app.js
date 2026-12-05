@@ -184,6 +184,35 @@
     "Spandex", "Nylon", "Canvas"
   ];
 
+  const ACCESSORY_MATERIALS = {
+    jewelry: ["Emas", "Perak", "Stainless steel", "Titanium", "Platinum", "Mutiara", "Batu permata", "Akrilik", "Resin"],
+    earrings: ["Emas", "Perak", "Stainless steel", "Titanium", "Akrilik", "Resin", "Mutiara", "Batu permata"],
+    bag: ["Kulit asli", "Kulit sintetis", "Suede", "Kanvas", "Nilon", "Polyester", "Rafia", "Anyaman rotan"],
+    eyewear: ["Metal", "Titanium", "Acetate", "Akrilik", "Plastik", "TR90"],
+    watch: ["Stainless steel", "Titanium", "Kulit asli", "Kulit sintetis", "Silikon", "Karet", "Keramik", "Nilon"],
+    belt: ["Kulit asli", "Kulit sintetis", "Suede", "Kanvas", "Nilon", "Anyaman"],
+    headwear: ["Katun", "Denim", "Wol", "Kanvas", "Akrilik", "Polyester", "Rajut"],
+    hair: ["Akrilik", "Resin", "Metal", "Stainless steel", "Kain", "Satin", "Plastik"],
+    brooch: ["Emas", "Perak", "Logam alloy", "Mutiara", "Batu permata", "Akrilik", "Resin"],
+    gloves: ["Kulit asli", "Kulit sintetis", "Wol", "Rajut", "Katun", "Nilon", "Silikon"],
+    scarf: ["Sutra", "Wol", "Cashmere", "Katun", "Linen", "Polyester", "Viscose"]
+  };
+
+  function getAccessoryMaterials(name) {
+    if (["Kalung", "Choker", "Gelang", "Cincin", "Gelang kaki"].includes(name)) return ACCESSORY_MATERIALS.jewelry;
+    if (name.startsWith("Anting")) return ACCESSORY_MATERIALS.earrings;
+    if (["Tas tangan", "Sling bag", "Shoulder bag", "Backpack"].includes(name)) return ACCESSORY_MATERIALS.bag;
+    if (["Kacamata", "Kacamata hitam"].includes(name)) return ACCESSORY_MATERIALS.eyewear;
+    if (name === "Jam tangan") return ACCESSORY_MATERIALS.watch;
+    if (name === "Ikat pinggang") return ACCESSORY_MATERIALS.belt;
+    if (["Topi", "Beanie"].includes(name)) return ACCESSORY_MATERIALS.headwear;
+    if (["Jepit rambut", "Headband", "Scrunchie", "Hair clip"].includes(name)) return ACCESSORY_MATERIALS.hair;
+    if (name === "Bros") return ACCESSORY_MATERIALS.brooch;
+    if (name === "Sarung tangan") return ACCESSORY_MATERIALS.gloves;
+    if (name === "Syal / Scarf") return ACCESSORY_MATERIALS.scarf;
+    return ACCESSORY_MATERIALS.jewelry;
+  }
+
   const PATTERNS = [
     "Polos", "Garis-garis", "Kotak-kotak",
     "Floral", "Polkadot", "Geometris",
@@ -416,7 +445,7 @@
         </select>
         <label class="field-label">Bahan</label>
         <select data-accessory-field="material" data-index="${index}">
-          ${optionHTML(MATERIALS, item.material)}
+          ${optionHTML(getAccessoryMaterials(item.name), item.material)}
         </select>
         <label class="field-label">Model / Detail</label>
         <input data-accessory-field="detail" data-index="${index}"
