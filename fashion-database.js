@@ -147,6 +147,12 @@ const FASHION_DATABASE = {
 const TOTAL_FASHION_ITEMS = Object.values(FASHION_DATABASE)
   .reduce((total, items) => total + items.length, 0);
 
+// Mengekspos database agar dapat digunakan lintas halaman dan repositori.
+if (typeof window !== "undefined") {
+  window.FASHION_DATABASE = FASHION_DATABASE;
+  window.TOTAL_FASHION_ITEMS = TOTAL_FASHION_ITEMS;
+}
+
 if (TOTAL_FASHION_ITEMS !== 109) {
   throw new Error(
     `Database pakaian tidak sesuai. Ditemukan ${TOTAL_FASHION_ITEMS} item.`
