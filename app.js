@@ -190,37 +190,47 @@
   ];
 
   const MATERIALS = [
-    "Katun", "Katun premium", "Polyester", "Linen",
-    "Denim", "Twill", "Satin", "Silk", "Chiffon",
-    "Rayon", "Viscose", "Jersey", "Rib knit",
-    "Wool", "Cashmere", "Leather", "Suede",
-    "Lace", "Organza", "Tulle", "Velvet",
-    "Spandex", "Nylon", "Canvas"
+    "Katun", "Katun premium", "Poliester", "Linen",
+    "Denim", "Twill", "Satin", "Sutra", "Sifon",
+    "Rayon", "Viskosa", "Jersey", "Rajut rib",
+    "Wol", "Kasmir", "Kulit asli", "Suede (kulit beludru)",
+    "Renda", "Organza", "Tulle", "Beludru",
+    "Spandeks", "Nilon", "Kanvas"
   ];
 
   const ACCESSORY_MATERIALS = {
-    jewelry: ["Emas", "Perak", "Stainless steel", "Titanium", "Platinum", "Mutiara", "Batu permata", "Akrilik", "Resin"],
-    earrings: ["Emas", "Perak", "Stainless steel", "Titanium", "Akrilik", "Resin", "Mutiara", "Batu permata"],
-    bag: ["Kulit asli", "Kulit sintetis", "Suede", "Kanvas", "Nilon", "Polyester", "Rafia", "Anyaman rotan"],
-    eyewear: ["Metal", "Titanium", "Acetate", "Akrilik", "Plastik", "TR90"],
-    watch: ["Stainless steel", "Titanium", "Kulit asli", "Kulit sintetis", "Silikon", "Karet", "Keramik", "Nilon"],
-    belt: ["Kulit asli", "Kulit sintetis", "Suede", "Kanvas", "Nilon", "Anyaman"],
-    headwear: ["Katun", "Denim", "Wol", "Kanvas", "Akrilik", "Polyester", "Rajut"],
-    hair: ["Akrilik", "Resin", "Metal", "Stainless steel", "Kain", "Satin", "Plastik"],
-    brooch: ["Emas", "Perak", "Logam alloy", "Mutiara", "Batu permata", "Akrilik", "Resin"],
+    jewelry: ["Emas", "Perak", "Baja tahan karat", "Titanium", "Platina", "Mutiara", "Batu permata", "Akrilik", "Resin"],
+    earrings: ["Emas", "Perak", "Baja tahan karat", "Titanium", "Akrilik", "Resin", "Mutiara", "Batu permata"],
+    bag: ["Kulit asli", "Kulit sintetis", "Suede (kulit beludru)", "Kanvas", "Nilon", "Poliester", "Rafia", "Anyaman rotan"],
+    eyewear: ["Logam", "Titanium", "Asetat", "Akrilik", "Plastik", "TR90"],
+    watch: ["Baja tahan karat", "Titanium", "Kulit asli", "Kulit sintetis", "Silikon", "Karet", "Keramik", "Nilon"],
+    belt: ["Kulit asli", "Kulit sintetis", "Suede (kulit beludru)", "Kanvas", "Nilon", "Anyaman"],
+    headwear: ["Katun", "Denim", "Wol", "Kanvas", "Akrilik", "Poliester", "Rajut"],
+    hair: ["Akrilik", "Resin", "Logam", "Baja tahan karat", "Kain", "Satin", "Plastik", "Beludru"],
+    brooch: ["Emas", "Perak", "Logam campuran", "Mutiara", "Batu permata", "Akrilik", "Resin"],
     gloves: ["Kulit asli", "Kulit sintetis", "Wol", "Rajut", "Katun", "Nilon", "Silikon"],
-    scarf: ["Sutra", "Wol", "Cashmere", "Katun", "Linen", "Polyester", "Viscose"]
+    scarf: ["Sutra", "Wol", "Kasmir", "Katun", "Linen", "Poliester", "Viskosa"]
+  };
+
+  const ACCESSORY_MATERIAL_OVERRIDES = {
+    "Scrunchie": ["Katun", "Satin", "Sutra", "Beludru", "Organza", "Kain", "Poliester"],
+    "Headband": ["Katun", "Satin", "Sutra", "Beludru", "Plastik", "Akrilik", "Logam"],
+    "Jepit rambut": ["Logam", "Baja tahan karat", "Akrilik", "Resin", "Plastik", "Mutiara"],
+    "Hair clip": ["Logam", "Baja tahan karat", "Akrilik", "Resin", "Plastik", "Asetat"],
+    "Beanie": ["Wol", "Katun", "Akrilik", "Rajut", "Kasmir"],
+    "Topi": ["Katun", "Kanvas", "Denim", "Wol", "Poliester", "Kulit sintetis"],
+    "Syal / Scarf": ["Sutra", "Wol", "Kasmir", "Katun", "Linen", "Poliester", "Viskosa"]
   };
 
   function getAccessoryMaterials(name) {
+    if (ACCESSORY_MATERIAL_OVERRIDES[name]) return ACCESSORY_MATERIAL_OVERRIDES[name];
     if (["Kalung", "Choker", "Gelang", "Cincin", "Gelang kaki"].includes(name)) return ACCESSORY_MATERIALS.jewelry;
     if (name.startsWith("Anting")) return ACCESSORY_MATERIALS.earrings;
     if (["Tas tangan", "Sling bag", "Shoulder bag", "Backpack"].includes(name)) return ACCESSORY_MATERIALS.bag;
     if (["Kacamata", "Kacamata hitam"].includes(name)) return ACCESSORY_MATERIALS.eyewear;
     if (name === "Jam tangan") return ACCESSORY_MATERIALS.watch;
     if (name === "Ikat pinggang") return ACCESSORY_MATERIALS.belt;
-    if (["Topi", "Beanie"].includes(name)) return ACCESSORY_MATERIALS.headwear;
-    if (["Jepit rambut", "Headband", "Scrunchie", "Hair clip"].includes(name)) return ACCESSORY_MATERIALS.hair;
+    if (name === "Topi" || name === "Beanie") return ACCESSORY_MATERIALS.headwear;
     if (name === "Bros") return ACCESSORY_MATERIALS.brooch;
     if (name === "Sarung tangan") return ACCESSORY_MATERIALS.gloves;
     if (name === "Syal / Scarf") return ACCESSORY_MATERIALS.scarf;
@@ -236,11 +246,11 @@
   ];
 
   const CUTS = [
-    "Regular fit", "Slim fit", "Oversized",
-    "Loose fit", "Relaxed fit", "Cropped",
-    "High waist", "Low waist", "Wide leg",
-    "Straight cut", "Skinny fit", "A-line",
-    "Body fit", "Flowy", "Tailored"
+    "Potongan reguler", "Potongan ramping", "Ukuran kebesaran",
+    "Potongan longgar", "Potongan santai", "Potongan pendek",
+    "Pinggang tinggi", "Pinggang rendah", "Kaki celana lebar",
+    "Potongan lurus", "Potongan ketat", "Potongan A-line",
+    "Pas mengikuti tubuh", "Jatuh dan mengalir", "Potongan khusus mengikuti bentuk"
   ];
 
   function escapeHTML(value) {
