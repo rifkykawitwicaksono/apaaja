@@ -213,12 +213,30 @@
   };
 
   const ACCESSORY_MATERIAL_OVERRIDES = {
-    "Scrunchie": ["Katun", "Satin", "Sutra", "Beludru", "Organza", "Kain", "Poliester"],
-    "Headband": ["Katun", "Satin", "Sutra", "Beludru", "Plastik", "Akrilik", "Logam"],
+    "Kalung": ["Emas", "Perak", "Baja tahan karat", "Titanium", "Mutiara", "Batu permata", "Manik-manik", "Resin"],
+    "Choker": ["Beludru", "Satin", "Kulit sintetis", "Kulit asli", "Renda", "Rantai logam", "Mutiara"],
+    "Anting stud": ["Emas", "Perak", "Baja tahan karat", "Titanium", "Mutiara", "Batu permata", "Akrilik"],
+    "Anting hoop": ["Emas", "Perak", "Baja tahan karat", "Titanium", "Akrilik"],
+    "Anting gantung": ["Emas", "Perak", "Baja tahan karat", "Mutiara", "Batu permata", "Manik-manik", "Resin"],
+    "Gelang": ["Emas", "Perak", "Baja tahan karat", "Kulit", "Tali", "Manik-manik", "Batu alam", "Silikon"],
+    "Jam tangan": ["Baja tahan karat", "Titanium", "Kulit asli", "Kulit sintetis", "Silikon", "Karet", "Keramik", "Nilon"],
+    "Cincin": ["Emas", "Perak", "Platina", "Baja tahan karat", "Titanium", "Tungsten", "Keramik", "Resin"],
+    "Kacamata": ["Asetat", "Logam", "Titanium", "Baja tahan karat", "Plastik", "TR90"],
+    "Kacamata hitam": ["Asetat", "Logam", "Titanium", "Plastik", "TR90", "Polikarbonat"],
+    "Tas tangan": ["Kulit asli", "Kulit sintetis", "Suede", "Kanvas", "Nilon", "Poliester", "Anyaman rotan"],
+    "Sling bag": ["Kulit asli", "Kulit sintetis", "Kanvas", "Nilon", "Poliester", "Denim"],
+    "Shoulder bag": ["Kulit asli", "Kulit sintetis", "Suede", "Kanvas", "Nilon", "Poliester"],
+    "Backpack": ["Nilon", "Poliester", "Kanvas", "Kulit sintetis", "Denim"],
+    "Ikat pinggang": ["Kulit asli", "Kulit sintetis", "Suede", "Kanvas", "Anyaman", "Rantai logam"],
+    "Topi": ["Katun", "Kanvas", "Denim", "Wol", "Poliester", "Kulit sintetis", "Jerami"],
+    "Beanie": ["Wol", "Katun", "Akrilik", "Benang rajut", "Kasmir"],
     "Jepit rambut": ["Logam", "Baja tahan karat", "Akrilik", "Resin", "Plastik", "Mutiara"],
+    "Headband": ["Katun", "Satin", "Sutra", "Beludru", "Plastik", "Akrilik", "Logam"],
+    "Scrunchie": ["Katun", "Satin", "Sutra", "Beludru", "Organza", "Poliester"],
     "Hair clip": ["Logam", "Baja tahan karat", "Akrilik", "Resin", "Plastik", "Asetat"],
-    "Beanie": ["Wol", "Katun", "Akrilik", "Rajut", "Kasmir"],
-    "Topi": ["Katun", "Kanvas", "Denim", "Wol", "Poliester", "Kulit sintetis"],
+    "Bros": ["Emas", "Perak", "Logam campuran", "Mutiara", "Batu permata", "Akrilik", "Resin"],
+    "Gelang kaki": ["Emas", "Perak", "Baja tahan karat", "Tali", "Manik-manik", "Kerang"],
+    "Sarung tangan": ["Kulit asli", "Kulit sintetis", "Wol", "Rajut", "Katun", "Nilon"],
     "Syal / Scarf": ["Sutra", "Wol", "Kasmir", "Katun", "Linen", "Poliester", "Viskosa"]
   };
 
@@ -246,12 +264,53 @@
   ];
 
   const CUTS = [
-    "Potongan reguler", "Potongan ramping", "Ukuran kebesaran",
-    "Potongan longgar", "Potongan santai", "Potongan pendek",
-    "Pinggang tinggi", "Pinggang rendah", "Kaki celana lebar",
-    "Potongan lurus", "Potongan ketat", "Potongan A-line",
-    "Pas mengikuti tubuh", "Jatuh dan mengalir", "Potongan khusus mengikuti bentuk"
+    "Potongan standar", "Potongan ramping", "Potongan longgar",
+    "Potongan santai", "Potongan kebesaran", "Potongan pendek",
+    "Pinggang tinggi", "Pinggang sedang", "Pinggang rendah",
+    "Kaki celana lurus", "Kaki celana lebar", "Kaki celana mengecil",
+    "Potongan pensil", "Potongan A-line", "Potongan mengikuti tubuh",
+    "Potongan melebar", "Potongan bertumpuk", "Potongan asimetris",
+    "Lengan pendek", "Lengan panjang", "Tanpa lengan",
+    "Bahu terbuka", "Kerah tinggi", "Kerah V", "Kerah bulat",
+    "Bukaan depan", "Bukaan belakang", "Model lilit",
+    "Model berlapis", "Model berpinggang", "Model lurus"
   ];
+
+  function getFashionCuts(name) {
+    const n = String(name || "").toLowerCase();
+    if (/celana|legging|shorts|pants|jeans|jogger/.test(n)) return [
+      "Pinggang tinggi", "Pinggang sedang", "Pinggang rendah",
+      "Kaki celana lurus", "Kaki celana lebar", "Kaki celana mengecil",
+      "Potongan ramping", "Potongan longgar", "Potongan kebesaran",
+      "Potongan standar", "Potongan pendek"
+    ];
+    if (/rok|skort/.test(n)) return [
+      "Potongan mini", "Potongan midi", "Potongan maxi",
+      "Potongan A-line", "Potongan pensil", "Potongan lurus",
+      "Potongan berlipit", "Potongan lilit", "Potongan melebar"
+    ];
+    if (/dress|gamis|abaya|kaftan|babydoll|chemise|teddy|negligee/.test(n)) return [
+      "Potongan mini", "Potongan midi", "Potongan maxi",
+      "Potongan mengikuti tubuh", "Potongan lurus", "Potongan A-line",
+      "Model lilit", "Model berpinggang", "Model longgar", "Model berlapis"
+    ];
+    if (/bra|bralette|kemben|tank top|camisole|manset/.test(n)) return [
+      "Tanpa tali", "Tali tipis", "Tali lebar", "Potongan mengikuti tubuh",
+      "Potongan standar", "Potongan pendek", "Kerah V", "Kerah bulat"
+    ];
+    if (/blus|kemeja|kaos|sweater|hoodie|cardigan|turtleneck|crewneck|tunik|crop top/.test(n)) return [
+      "Potongan standar", "Potongan ramping", "Potongan longgar",
+      "Potongan kebesaran", "Potongan pendek", "Bahu terbuka",
+      "Lengan pendek", "Lengan panjang", "Tanpa lengan",
+      "Kerah tinggi", "Kerah V", "Kerah bulat"
+    ];
+    if (/jaket|blazer|coat|rompi|vest|bolero|kimono/.test(n)) return [
+      "Potongan standar", "Potongan ramping", "Potongan longgar",
+      "Potongan kebesaran", "Potongan pendek", "Potongan panjang",
+      "Model lurus", "Model berpinggang", "Model berlapis"
+    ];
+    return CUTS;
+  }
 
   function escapeHTML(value) {
     return String(value).replace(/[&<>"']/g, char => ({
@@ -401,7 +460,7 @@
 
         <label class="field-label">Potongan / Model</label>
         <select data-fashion-field="cut" data-index="${index}">
-          ${optionHTML(CUTS, item.cut)}
+          ${optionHTML(getFashionCuts(item.name), item.cut)}
         </select>
 
         <label class="field-label">Detail tambahan pakaian ini</label>
