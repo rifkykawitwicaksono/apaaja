@@ -25,6 +25,20 @@
     references: []
   };
 
+  const IMAGE_CYCLE_PHASES = {
+    "Menstruasi": { description:"Karakter mungkin merasa kurang nyaman, lebih lesu, dan membutuhkan istirahat. Kondisi tiap individu dapat berbeda.", mood:"calm, possibly lower-energy, comfort-seeking mood with gentle facial expression", activities:["Beristirahat di sofa","Membaca buku sambil bersantai","Menonton film di rumah","Menikmati minuman hangat","Melakukan peregangan ringan"] },
+    "Folikuler": { description:"Suasana hati mungkin membaik; karakter terasa lebih segar, optimis, dan bersemangat.", mood:"refreshed, optimistic and energetic mood", activities:["Jogging pagi","Bersepeda","Belajar atau bekerja","Berbelanja","Menjelajahi tempat baru"] },
+    "Ovulasi": { description:"Karakter mungkin merasa lebih percaya diri, ekspresif, dan mudah bergaul.", mood:"confident, expressive and sociable mood", activities:["Bertemu teman","Mengobrol di kafe","Berfoto","Menghadiri acara sosial","Berolahraga"] },
+    "Luteal": { description:"Karakter mungkin lebih sensitif, mengalami perubahan suasana hati, atau membutuhkan suasana yang nyaman. Gejala pramenstruasi tidak dialami semua orang dengan cara yang sama.", mood:"potentially more sensitive mood, preferring a calm and comfortable setting", activities:["Menulis jurnal","Merawat diri di rumah","Memasak","Mendengarkan musik","Melakukan yoga ringan"] }
+  };
+  function renderImageCycleOptions() {
+    const phase = $("#image-cycle-phase")?.value || "", description = $("#image-cycle-description"), activity = $("#image-cycle-activity"), data = IMAGE_CYCLE_PHASES[phase];
+    if (description) description.textContent = data ? data.description : "Pilih fase untuk melihat deskripsi kondisi karakter.";
+    if (!activity) return;
+    activity.innerHTML = data ? '<option value="">Tidak memilih aktivitas</option>' + data.activities.map(item => '<option value="' + item.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;") + '">' + item + '</option>').join("") : '<option value="">Pilih fase terlebih dahulu</option>';
+    activity.disabled = !data;
+  }
+
   const ACCESSORIES = [
     "Kalung", "Choker", "Anting stud", "Anting hoop",
     "Anting gantung", "Gelang", "Jam tangan", "Cincin",
@@ -677,10 +691,15 @@
     const camera = Object.entries(state.camera)
       .filter(([, value]) => value)
       .map(([name, value]) => `${name}: ${value}`);
+    const cyclePhase = $("#image-cycle-phase")?.value || "";
+    const cycleData = IMAGE_CYCLE_PHASES[cyclePhase];
+    const cycleActivity = $("#image-cycle-activity")?.value || "";
 
     const parts = [
       `Create a high-quality photorealistic image of the following fictional adult character: ${identity}.`,
       identityLock,
+      cycleData ? `Fictional menstrual-cycle context: ${cyclePhase}. ${cycleData.description} Mood and visual direction: ${cycleData.mood}. This is a creative narrative choice, not a medical prediction; do not assume every person experiences the same symptoms.` : "",
+      cycleActivity ? `Suggested character activity: ${cycleActivity}. Depict this activity naturally and consistently with the selected pose, expression and setting.` : "",
       clothing.length ? `Selected outfit: ${clothing.join("; ")}.` : "",
       accessories.length ? `Accessories: ${accessories.join("; ")}.` : "",
       state.selectedPoses.length || customPose
@@ -832,6 +851,8 @@
     renderLocationOptions();
     renderCamera();
     renderPromptSettings();
+    renderImageCycleOptions();
+    $("#image-cycle-phase")?.addEventListener("change", renderImageCycleOptions);
 
     setupNavigation();
 
