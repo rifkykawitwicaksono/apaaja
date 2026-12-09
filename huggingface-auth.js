@@ -102,7 +102,7 @@
         response_type: "code",
         client_id: CLIENT_ID,
         redirect_uri: redirectUri,
-        scope: "openid profile",
+        scope: "openid profile inference-api",
         state,
         code_challenge: challenge,
         code_challenge_method: "S256"
