@@ -760,6 +760,18 @@
     const camera = Object.entries(state.camera)
       .filter(([, value]) => value)
       .map(([name, value]) => `${name}: ${value}`);
+    const selectedShot = state.camera["Jarak Pengambilan"] || "";
+    const framingInstructions = {
+      "Extreme close-up": "EXTREME CLOSE-UP framing: show only an extremely tight detail of the face or selected subject detail; do not show the full body.",
+      "Close-up": "CLOSE-UP portrait framing: head and face dominate the frame, with only a small amount of shoulders visible.",
+      "Medium close-up": "MEDIUM CLOSE-UP framing: show the subject from the upper chest upward; keep the face prominent.",
+      "Medium shot": "MEDIUM SHOT framing: show the subject from approximately the waist upward; both shoulders and torso clearly visible.",
+      "Medium full shot": "MEDIUM-FULL SHOT framing: show the subject from approximately mid-thigh upward; leave visible space around the body.",
+      "Full body": "FULL-BODY LONG SHOT: show the entire person from the top of the head to the soles of both feet, with the complete body fully inside the frame. The person must not be cropped at the head, hands, legs, knees, ankles, or feet. Keep the camera far enough away and include clear space above the head and below the feet.",
+      "Wide shot": "WIDE SHOT: show the complete full body from head to feet plus substantial surrounding environment; the person is smaller in the frame.",
+      "Extreme wide shot": "EXTREME WIDE ESTABLISHING SHOT: show a very broad environment with the complete person visible head-to-toe and occupying a relatively small part of the frame.",
+      "Detail shot": "DETAIL SHOT: tightly frame the specific object, garment, or body detail; do not imply a full-body composition."
+    };
     const cyclePhase = $("#image-cycle-phase")?.value || "";
     const cycleData = IMAGE_CYCLE_PHASES[cyclePhase];
     const cycleActivity = $("#image-cycle-activity")?.value || "";
@@ -780,6 +792,9 @@
       state.selectedEnvironment.length
         ? `Environment and atmosphere: ${state.selectedEnvironment.join(", ")}.` : "",
       camera.length ? `Photography settings: ${camera.join("; ")}.` : "",
+      selectedShot && framingInstructions[selectedShot]
+        ? `MANDATORY CAMERA DISTANCE AND COMPOSITION: ${framingInstructions[selectedShot]} This selected shot size is a strict framing requirement and overrides stylistic composition preferences. Do not substitute a closer or tighter crop.`
+        : selectedShot ? `MANDATORY CAMERA DISTANCE: use the user-selected framing "${selectedShot}" exactly; do not crop closer than requested.` : "",
       state.instructions.length
         ? `Additional instructions: ${state.instructions.join("; ")}.` : "",
       $("#custom-instructions")?.value.trim() || "",
