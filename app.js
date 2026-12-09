@@ -111,73 +111,73 @@
 
   const CAMERA_SETTINGS = {
     "Jenis Kamera": [
-      "DSLR", "Mirrorless", "Smartphone",
-      "Medium Format Camera", "Cinema Camera",
-      "Film Camera", "Professional Studio Camera"
+      "DSLR", "Kamera mirrorless", "Ponsel pintar",
+      "Kamera format menengah", "Kamera sinema",
+      "Kamera film analog", "Kamera studio profesional"
     ],
     "Sudut Kamera": [
-      "Eye level", "Low angle", "High angle",
-      "Bird's-eye view", "Worm's-eye view", "Dutch angle",
-      "Over-the-shoulder", "Side angle", "Front angle",
-      "Three-quarter angle", "Rear angle"
+      "Sejajar mata", "Sudut rendah", "Sudut tinggi",
+      "Tampak dari atas", "Tampak dari bawah", "Sudut miring artistik",
+      "Dari balik bahu", "Sudut samping", "Sudut depan",
+      "Sudut tiga perempat", "Sudut belakang"
     ],
     "Jarak Pengambilan": [
-      "Extreme close-up", "Close-up", "Medium close-up",
-      "Medium shot", "Medium full shot", "Full body",
-      "Wide shot", "Extreme wide shot", "Detail shot"
+      "Sangat dekat (detail ekstrem)", "Close-up (wajah)", "Setengah dekat (dada ke atas)",
+      "Sedang (pinggang ke atas)", "Sedang lebar (paha ke atas)", "Seluruh badan",
+      "Jarak jauh (seluruh badan)", "Jarak sangat jauh (lingkungan luas)", "Bidikan detail"
     ],
     "Lensa": [
-      "14mm", "16mm", "24mm", "28mm", "35mm",
-      "50mm", "85mm", "105mm", "135mm", "200mm",
-      "Macro", "Telephoto", "Wide-angle", "Portrait lens"
+      "14mm (sangat lebar)", "16mm (sangat lebar)", "24mm (lebar)", "28mm (lebar)", "35mm (lebar natural)",
+      "50mm (standar)", "85mm (potret)", "105mm (potret)", "135mm (tele)", "200mm (tele jauh)",
+      "Makro", "Telefoto", "Sudut lebar", "Lensa potret"
     ],
     "Pencahayaan": [
-      "Natural light", "Softbox", "Studio lighting",
-      "Golden hour", "Blue hour", "Rembrandt lighting",
-      "Butterfly lighting", "Loop lighting", "Split lighting",
-      "Rim lighting", "Backlighting", "Side lighting",
-      "High-key lighting", "Low-key lighting",
-      "Cinematic lighting", "Window light",
-      "Ring light", "Neon lighting"
+      "Cahaya alami", "Softbox (cahaya lembut)", "Pencahayaan studio",
+      "Cahaya senja keemasan", "Cahaya senja kebiruan", "Pencahayaan Rembrandt",
+      "Pencahayaan kupu-kupu", "Pencahayaan loop", "Pencahayaan terbelah",
+      "Cahaya tepi", "Cahaya dari belakang", "Cahaya dari samping",
+      "Pencahayaan terang merata", "Pencahayaan gelap dramatis",
+      "Pencahayaan sinematik", "Cahaya dari jendela",
+      "Lampu cincin", "Pencahayaan neon"
     ],
     "Kualitas Visual": [
-      "Photorealistic", "Ultra realistic", "Hyperrealistic",
-      "Highly detailed", "Natural skin texture",
-      "Professional photography", "Fashion editorial",
-      "Cinematic photography", "Sharp focus", "HDR",
+      "Fotorealistis", "Sangat realistis", "Hiperrealistis",
+      "Detail sangat tinggi", "Tekstur kulit alami",
+      "Fotografi profesional", "Editorial fesyen",
+      "Fotografi sinematik", "Fokus tajam", "HDR",
       "4K", "8K"
     ]
   };
 
   const INSTRUCTIONS = [
-    "Maintain exactly the same character identity",
-    "Preserve original facial features",
-    "Maintain consistent body proportions",
-    "Preserve natural skin tone",
-    "Keep realistic skin texture and pores",
-    "Maintain detailed natural hair strands",
-    "Professional photographic composition",
-    "Photographic realism",
-    "Do not change selected outfit",
-    "Maintain natural anatomy",
-    "Consistent character appearance"
+    "Pertahankan identitas karakter yang sama persis",
+    "Pertahankan ciri-ciri wajah asli",
+    "Jaga proporsi tubuh tetap konsisten",
+    "Pertahankan warna kulit alami",
+    "Pertahankan tekstur dan pori-pori kulit yang realistis",
+    "Pertahankan detail helaian rambut alami",
+    "Gunakan komposisi fotografi profesional",
+    "Hasilkan tampilan fotografis yang realistis",
+    "Jangan mengubah pakaian yang sudah dipilih",
+    "Pertahankan anatomi tubuh yang alami",
+    "Jaga penampilan karakter tetap konsisten"
   ];
 
   const NEGATIVES = [
-    "Different face", "Changed facial identity",
-    "Wrong eye shape", "Wrong skin tone",
-    "Deformed anatomy", "Unnatural body proportions",
-    "Extra fingers", "Missing fingers", "Extra limbs",
-    "Malformed hands", "Malformed feet",
-    "Distorted face", "Asymmetrical eyes",
-    "Plastic skin", "Over-smoothed skin",
-    "Blur", "Low resolution", "Pixelated",
-    "Out of focus", "Bad lighting",
-    "Overexposed", "Underexposed",
-    "Watermark", "Random text", "Unwanted logo",
-    "Duplicate person", "Ghosting", "Unnatural pose",
-    "Clothing deformation", "Incorrect clothing color",
-    "Incorrect clothing pattern"
+    "Wajah berbeda", "Identitas wajah berubah",
+    "Bentuk mata salah", "Warna kulit salah",
+    "Anatomi cacat", "Proporsi tubuh tidak alami",
+    "Jari berlebih", "Jari hilang", "Anggota tubuh berlebih",
+    "Bentuk tangan rusak", "Bentuk kaki rusak",
+    "Wajah terdistorsi", "Mata tidak simetris",
+    "Kulit seperti plastik", "Kulit terlalu halus",
+    "Gambar buram", "Resolusi rendah", "Piksel pecah",
+    "Fokus tidak tajam", "Pencahayaan buruk",
+    "Terlalu terang", "Terlalu gelap",
+    "Tanda air", "Teks acak", "Logo yang tidak diinginkan",
+    "Orang kembar atau duplikat", "Bayangan ganda", "Pose tidak alami",
+    "Pakaian berubah bentuk", "Warna pakaian tidak sesuai",
+    "Motif pakaian tidak sesuai"
   ];
 
   const COLORS = [
@@ -762,15 +762,15 @@
       .map(([name, value]) => `${name}: ${value}`);
     const selectedShot = state.camera["Jarak Pengambilan"] || "";
     const framingInstructions = {
-      "Extreme close-up": "EXTREME CLOSE-UP framing: show only an extremely tight detail of the face or selected subject detail; do not show the full body.",
-      "Close-up": "CLOSE-UP portrait framing: head and face dominate the frame, with only a small amount of shoulders visible.",
-      "Medium close-up": "MEDIUM CLOSE-UP framing: show the subject from the upper chest upward; keep the face prominent.",
-      "Medium shot": "MEDIUM SHOT framing: show the subject from approximately the waist upward; both shoulders and torso clearly visible.",
-      "Medium full shot": "MEDIUM-FULL SHOT framing: show the subject from approximately mid-thigh upward; leave visible space around the body.",
-      "Full body": "FULL-BODY LONG SHOT: show the entire person from the top of the head to the soles of both feet, with the complete body fully inside the frame. The person must not be cropped at the head, hands, legs, knees, ankles, or feet. Keep the camera far enough away and include clear space above the head and below the feet.",
-      "Wide shot": "WIDE SHOT: show the complete full body from head to feet plus substantial surrounding environment; the person is smaller in the frame.",
-      "Extreme wide shot": "EXTREME WIDE ESTABLISHING SHOT: show a very broad environment with the complete person visible head-to-toe and occupying a relatively small part of the frame.",
-      "Detail shot": "DETAIL SHOT: tightly frame the specific object, garment, or body detail; do not imply a full-body composition."
+      "Sangat dekat (detail ekstrem)": "EXTREME CLOSE-UP: tampilkan hanya detail wajah atau bagian subjek yang sangat dekat; jangan tampilkan seluruh badan.",
+      "Close-up (wajah)": "CLOSE-UP: wajah memenuhi sebagian besar bingkai, dengan sedikit bagian bahu yang terlihat.",
+      "Setengah dekat (dada ke atas)": "MEDIUM CLOSE-UP: tampilkan subjek dari dada bagian atas ke atas; wajah tetap menjadi fokus utama.",
+      "Sedang (pinggang ke atas)": "MEDIUM SHOT: tampilkan subjek dari pinggang ke atas; kedua bahu dan badan bagian atas terlihat jelas.",
+      "Sedang lebar (paha ke atas)": "MEDIUM-FULL SHOT: tampilkan subjek dari sekitar pertengahan paha ke atas dengan ruang yang cukup di sekitar tubuh.",
+      "Seluruh badan": "FULL-BODY LONG SHOT: tampilkan seluruh tubuh dari puncak kepala sampai telapak kedua kaki. Jangan potong kepala, tangan, kaki, lutut, pergelangan, atau telapak kaki. Kamera harus cukup jauh dan sisakan ruang di atas kepala serta di bawah kaki.",
+      "Jarak jauh (seluruh badan)": "WIDE SHOT: tampilkan seluruh tubuh dari kepala sampai kaki beserta lingkungan sekitar yang cukup luas; ukuran subjek lebih kecil di dalam bingkai.",
+      "Jarak sangat jauh (lingkungan luas)": "EXTREME WIDE SHOT: tampilkan lingkungan yang sangat luas dengan seluruh tubuh subjek tetap terlihat dari kepala sampai kaki.",
+      "Bidikan detail": "DETAIL SHOT: fokus dekat pada objek, pakaian, atau detail tubuh tertentu; bukan komposisi seluruh badan."
     };
     const cyclePhase = $("#image-cycle-phase")?.value || "";
     const cycleData = IMAGE_CYCLE_PHASES[cyclePhase];
