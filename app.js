@@ -25,6 +25,41 @@
     references: []
   };
 
+  const STORAGE_KEY = "image_studio_settings_v2";
+  const FORM_FIELD_IDS = [
+    "custom-pose", "custom-expression", "custom-location",
+    "variation-count", "photorealism-enhance", "custom-instructions",
+    "custom-negative", "image-cycle-phase", "image-cycle-activity"
+  ];
+
+  function saveStudioState() {
+    if (typeof AIStudioStorage === "undefined") return;
+    const fields = {};
+    FORM_FIELD_IDS.forEach(id => {
+      const element = document.getElementById(id);
+      if (element) fields[id] = element.type === "checkbox" ? element.checked : element.value;
+    });
+    AIStudioStorage.save(STORAGE_KEY, { state, fields, savedAt: new Date().toISOString() });
+  }
+
+  function restoreStudioState() {
+    if (typeof AIStudioStorage === "undefined") return;
+    const saved = AIStudioStorage.load(STORAGE_KEY, null);
+    if (!saved || typeof saved !== "object") return;
+    if (saved.state && typeof saved.state === "object") {
+      Object.keys(state).forEach(key => {
+        if (Object.prototype.hasOwnProperty.call(saved.state, key)) state[key] = saved.state[key];
+      });
+    }
+    const fields = saved.fields || {};
+    Object.entries(fields).forEach(([id, value]) => {
+      const element = document.getElementById(id);
+      if (!element) return;
+      if (element.type === "checkbox") element.checked = Boolean(value);
+      else element.value = value ?? "";
+    });
+  }
+
   const IMAGE_CYCLE_PHASES = {
     "Menstruasi": { description:"Karakter mungkin merasa kurang nyaman, lebih lesu, dan membutuhkan istirahat. Kondisi tiap individu dapat berbeda.", mood:"calm, possibly lower-energy, comfort-seeking mood with gentle facial expression", activities:["Beristirahat di sofa","Membaca buku sambil bersantai","Menonton film di rumah","Menikmati minuman hangat","Melakukan peregangan ringan"] },
     "Folikuler": { description:"Suasana hati mungkin membaik; karakter terasa lebih segar, optimis, dan bersemangat.", mood:"refreshed, optimistic and energetic mood", activities:["Jogging pagi","Bersepeda","Belajar atau bekerja","Berbelanja","Menjelajahi tempat baru"] },
@@ -494,7 +529,7 @@
   }
 
   function optionHTML(options, value) {
-    return `<option value="">Pilih atau biarkan kosong</option>` +
+    return `<option value="">Pilih atau biarkan kosong</option><option value="__custom__">Bebas / Tulis sendiri</option>` +
       options.map(item =>
         `<option value="${escapeHTML(item)}"
           ${value === item ? "selected" : ""}>
@@ -522,21 +557,29 @@
         <select data-fashion-field="color" data-index="${index}">
           ${optionHTML(COLORS, item.color)}
         </select>
+        <input type="text" data-fashion-custom-field="color" data-index="${index}"
+          value="${escapeHTML(item.colorCustom || "")}" placeholder="Bebas / Tulis warna sendiri...">
 
         <label class="field-label">Bahan</label>
         <select data-fashion-field="material" data-index="${index}">
           ${optionHTML(MATERIALS, item.material)}
         </select>
+        <input type="text" data-fashion-custom-field="material" data-index="${index}"
+          value="${escapeHTML(item.materialCustom || "")}" placeholder="Bebas / Tulis bahan sendiri...">
 
         <label class="field-label">Motif</label>
         <select data-fashion-field="pattern" data-index="${index}">
           ${optionHTML(PATTERNS, item.pattern)}
         </select>
+        <input type="text" data-fashion-custom-field="pattern" data-index="${index}"
+          value="${escapeHTML(item.patternCustom || "")}" placeholder="Bebas / Tulis motif sendiri...">
 
         <label class="field-label">Potongan / Model</label>
         <select data-fashion-field="cut" data-index="${index}">
           ${optionHTML(getFashionCuts(item.name), item.cut)}
         </select>
+        <input type="text" data-fashion-custom-field="cut" data-index="${index}"
+          value="${escapeHTML(item.cutCustom || "")}" placeholder="Bebas / Tulis potongan atau model sendiri...">
 
         <label class="field-label">Detail tambahan pakaian ini</label>
         <input type="text"
@@ -558,10 +601,15 @@
     container.querySelectorAll("[data-fashion-field]").forEach(field => {
       const update = () => {
         const item = state.selectedFashion[Number(field.dataset.index)];
-        if (item) item[field.dataset.fashionField] = field.value;
+        if (item) item[field.dataset.fashionField] = field.value === "__custom__" ? "" : field.value;
       };
       field.addEventListener("change", update);
-      field.addEventListener("input", update);
+    });
+    container.querySelectorAll("[data-fashion-custom-field]").forEach(field => {
+      field.addEventListener("input", () => {
+        const item = state.selectedFashion[Number(field.dataset.index)];
+        if (item) item[field.dataset.fashionCustomField + "Custom"] = field.value;
+      });
     });
   }
 
@@ -601,10 +649,14 @@
         <select data-accessory-field="color" data-index="${index}">
           ${optionHTML(COLORS, item.color)}
         </select>
+        <input type="text" data-accessory-custom-field="color" data-index="${index}"
+          value="${escapeHTML(item.colorCustom || "")}" placeholder="Bebas / Tulis warna sendiri...">
         <label class="field-label">Bahan</label>
         <select data-accessory-field="material" data-index="${index}">
           ${optionHTML(getAccessoryMaterials(item.name), item.material)}
         </select>
+        <input type="text" data-accessory-custom-field="material" data-index="${index}"
+          value="${escapeHTML(item.materialCustom || "")}" placeholder="Bebas / Tulis bahan sendiri...">
         <label class="field-label">Model / Detail</label>
         <input data-accessory-field="detail" data-index="${index}"
           value="${escapeHTML(item.detail)}"
@@ -623,10 +675,15 @@
     container.querySelectorAll("[data-accessory-field]").forEach(field => {
       const update = () => {
         const item = state.selectedAccessories[Number(field.dataset.index)];
-        if (item) item[field.dataset.accessoryField] = field.value;
+        if (item) item[field.dataset.accessoryField] = field.value === "__custom__" ? "" : field.value;
       };
-      field.addEventListener("input", update);
       field.addEventListener("change", update);
+    });
+    container.querySelectorAll("[data-accessory-custom-field]").forEach(field => {
+      field.addEventListener("input", () => {
+        const item = state.selectedAccessories[Number(field.dataset.index)];
+        if (item) item[field.dataset.accessoryCustomField + "Custom"] = field.value;
+      });
     });
   }
 
@@ -809,9 +866,13 @@
     const clothing = state.selectedFashion.map(item => {
       const details = [
         item.color && `${item.color} color`,
+        item.colorCustom && `${item.colorCustom} color`,
         item.material && `${item.material} fabric`,
+        item.materialCustom && `${item.materialCustom} material`,
         item.pattern && `${item.pattern} pattern`,
+        item.patternCustom && `${item.patternCustom} pattern`,
         item.cut && `${item.cut} cut`,
+        item.cutCustom && `${item.cutCustom} cut/model`,
         item.custom
       ].filter(Boolean);
 
@@ -821,7 +882,9 @@
     const accessories = state.selectedAccessories.map(item => {
       const details = [
         item.color && `${item.color} color`,
+        item.colorCustom && `${item.colorCustom} color`,
         item.material && `${item.material} material`,
+        item.materialCustom && `${item.materialCustom} material`,
         item.detail
       ].filter(Boolean);
 
@@ -1012,6 +1075,7 @@
       return;
     }
 
+    restoreStudioState();
     renderCharacter();
     renderFashionCategories();
     renderFashionItems();
@@ -1047,6 +1111,11 @@
       copyText(all);
     });
 
+    // Simpan seluruh perubahan setelah handler komponen selesai berjalan.
+    document.addEventListener("input", saveStudioState);
+    document.addEventListener("change", saveStudioState);
+    document.addEventListener("click", saveStudioState);
+    saveStudioState();
     loadReferences();
   }
 
