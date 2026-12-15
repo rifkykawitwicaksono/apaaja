@@ -163,6 +163,16 @@
     "Jaga penampilan karakter tetap konsisten"
   ];
 
+  const PHOTOGRAPHIC_REALISM_PROMPT = [
+    "Photographic realism: create a believable professional photograph with natural human appearance and authentic real-world detail.",
+    "Preserve natural skin texture with subtle pores, fine skin detail and realistic tonal variation; avoid excessive smoothing or waxy skin.",
+    "Render individual hair strands and natural hair volume, with realistic flyaway hairs and believable highlights.",
+    "Maintain anatomically accurate facial and body proportions, natural eye reflections, realistic hands, and relaxed believable posture.",
+    "Use physically consistent lighting, natural shadows, coherent reflections, realistic depth of field, and a camera-appropriate perspective.",
+    "Render clothing and accessories with believable fabric weave, stitching, folds, weight, and material response.",
+    "Keep environmental details coherent and naturally imperfect, like a carefully captured lifestyle or fashion photograph."
+  ].join(" ");
+
   const NEGATIVES = [
     "Wajah berbeda", "Identitas wajah berubah",
     "Bentuk mata salah", "Warna kulit salah",
@@ -779,6 +789,7 @@
     const parts = [
       `Create a high-quality photorealistic image of the following fictional adult character: ${identity}.`,
       identityLock,
+      $("#photorealism-enhance")?.checked ? PHOTOGRAPHIC_REALISM_PROMPT : "",
       cycleData ? `Fictional menstrual-cycle context: ${cyclePhase}. ${cycleData.description} Mood and visual direction: ${cycleData.mood}. This is a creative narrative choice, not a medical prediction; do not assume every person experiences the same symptoms.` : "",
       cycleActivity ? `Suggested character activity: ${cycleActivity}. Depict this activity naturally and consistently with the selected pose, expression and setting.` : "",
       clothing.length ? `Selected outfit: ${clothing.join("; ")}.` : "",
@@ -807,8 +818,22 @@
   function buildNegativePrompt() {
     const custom = $("#custom-negative")?.value.trim();
 
+    const realismNegatives = $("#photorealism-enhance")?.checked
+      ? [
+          "plastic-looking skin",
+          "waxy or excessively smoothed skin",
+          "artificial facial symmetry",
+          "unnatural eye reflections",
+          "stiff mannequin-like pose",
+          "overprocessed beauty-filter appearance",
+          "inconsistent lighting or shadows",
+          "unrealistic fabric texture"
+        ]
+      : [];
+
     return [
       ...state.negatives,
+      ...realismNegatives,
       custom
     ].filter(Boolean).join(", ");
   }
