@@ -9,7 +9,7 @@ const CHARACTER_PROFILE = {
   id: "CHARACTER-001",
 
   identity: {
-    name: "Karakter Utama",
+    name: "Nayelara Valeski (Naya)",
     age: 21,
     gender: "Perempuan",
     nationalityAppearance: "Southeast Asian appearance",
