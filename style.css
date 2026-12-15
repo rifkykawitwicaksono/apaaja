@@ -325,6 +325,37 @@ button {
   gap: 20px;
 }
 
+.quality-toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 15px;
+  margin: 12px 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-light);
+  cursor: pointer;
+}
+.quality-toggle input {
+  width: 18px;
+  min-width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  accent-color: var(--green);
+}
+.quality-toggle span {
+  display: grid;
+  gap: 4px;
+}
+.quality-toggle strong {
+  font-size: 13px;
+}
+.quality-toggle small {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
 .field-label {
   display: block;
   font-size: 12px;
