@@ -90,7 +90,7 @@ function getCharacterDescription() {
   const c = CHARACTER_PROFILE.identity;
 
   return [
-    CHARACTER_PROFILE.name,`A ${c.age}-year-old fictional adult woman`,
+    c.name, `A ${c.age}-year-old fictional adult woman`,
     c.nationalityAppearance,
     `${c.skin.tone} skin with ${c.skin.undertone}`,
     c.face.shape,
