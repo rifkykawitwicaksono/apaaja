@@ -26,6 +26,8 @@
   };
 
   const STORAGE_KEY = "image_studio_settings_v2";
+  let pendingCycleActivity = "";
+
   const FORM_FIELD_IDS = [
     "custom-pose", "custom-expression", "custom-location",
     "variation-count", "photorealism-enhance", "custom-instructions",
@@ -52,6 +54,7 @@
       });
     }
     const fields = saved.fields || {};
+    pendingCycleActivity = fields["image-cycle-activity"] || "";
     Object.entries(fields).forEach(([id, value]) => {
       const element = document.getElementById(id);
       if (!element) return;
@@ -71,6 +74,8 @@
     if (description) description.textContent = data ? data.description : "Pilih fase untuk melihat deskripsi kondisi karakter.";
     if (!activity) return;
     activity.innerHTML = data ? '<option value="">Tidak memilih aktivitas</option>' + data.activities.map(item => '<option value="' + item.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;") + '">' + item + '</option>').join("") : '<option value="">Pilih fase terlebih dahulu</option>';
+    if (data && pendingCycleActivity && data.activities.includes(pendingCycleActivity)) activity.value = pendingCycleActivity;
+    pendingCycleActivity = "";
     activity.disabled = !data;
   }
 
