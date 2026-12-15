@@ -388,6 +388,59 @@
     const underwearKey = Object.keys(underwearCuts).find(key => n.includes(key));
     if (underwearKey) return underwearCuts[underwearKey];
 
+    // Model khusus untuk jenis pakaian yang sebelumnya memakai pilihan umum.
+    if (/kebaya/.test(n)) return [
+      "Kebaya kutubaru", "Kebaya encim", "Kebaya kartini",
+      "Kebaya modern", "Kebaya peplum", "Kebaya panjang",
+      "Kebaya pendek", "Potongan pas badan", "Potongan longgar",
+      "Lengan panjang", "Lengan tiga perempat", "Lengan pendek"
+    ];
+    if (/baju kurung/.test(n)) return [
+      "Potongan lurus longgar", "Potongan moden", "Potongan pesak",
+      "Panjang selutut", "Panjang midi", "Panjang maxi",
+      "Lengan panjang", "Lengan tiga perempat", "Kerah bulat",
+      "Kerah tinggi", "Belahan samping"
+    ];
+    if (/sports bra/.test(n)) return [
+      "Low support", "Medium support", "High support",
+      "Racerback", "Crossback", "U-back", "Compression fit",
+      "Encapsulation fit", "Tali lebar", "Tali silang"
+    ];
+    if (/yoga pants/.test(n)) return [
+      "Pinggang tinggi", "Pinggang sangat tinggi", "Full length",
+      "7/8 length", "Capri length", "Flare leg", "Bootcut",
+      "Kaki lurus", "Compression fit", "Potongan seamless"
+    ];
+    if (/running shorts/.test(n)) return [
+      "Split shorts", "2-in-1 shorts", "Compression liner",
+      "Potongan longgar", "Potongan ramping", "Panjang pendek",
+      "Panjang sedang", "Pinggang elastis", "Belahan samping"
+    ];
+    if (/daster|piyama|loungewear/.test(n)) return [
+      "Potongan santai longgar", "Potongan lurus", "Potongan oversized",
+      "Model kancing depan", "Model tanpa kancing", "Lengan pendek",
+      "Lengan panjang", "Celana pendek", "Celana panjang",
+      "Pinggang elastis", "Model setelan"
+    ];
+    if (/jumpsuit|playsuit|romper|overall|one set/.test(n)) return [
+      "Potongan one-piece", "Potongan pinggang tinggi",
+      "Potongan pinggang natural", "Potongan wide-leg",
+      "Potongan straight-leg", "Potongan tapered",
+      "Celana pendek", "Celana panjang", "Tali bahu",
+      "Lengan pendek", "Lengan panjang", "Model berpinggang"
+    ];
+    if (/kimono tidur/.test(n)) return [
+      "Model lilit", "Ikat pinggang kain", "Panjang pendek",
+      "Panjang selutut", "Panjang midi", "Panjang maxi",
+      "Lengan lebar", "Lengan tiga perempat"
+    ];
+    if (/bodysuit|korset|waist trainer|shapewear|slip dress|petticoat|safety shorts/.test(n)) return [
+      "Potongan mengikuti tubuh", "Compression fit",
+      "Pinggang tinggi", "Pinggang sedang", "Tanpa jahitan terlihat",
+      "Tali tipis", "Tali lebar", "Tanpa tali",
+      "Cakupan penuh", "Panjang pendek", "Panjang penuh"
+    ];
+
     if (/celana|legging|shorts|pants|jeans|jogger/.test(n)) return [
       "Pinggang tinggi", "Pinggang sedang", "Pinggang rendah",
       "Kaki celana lurus", "Kaki celana lebar", "Kaki celana mengecil",
