@@ -288,6 +288,71 @@
 
   function getFashionCuts(name) {
     const n = String(name || "").toLowerCase();
+
+    // Celana dalam: pilihan khusus berdasarkan konstruksi dan cakupan model.
+    const underwearCuts = {
+      "briefs": [
+        "Pinggang tinggi", "Pinggang sedang", "Pinggang rendah",
+        "Cakupan penuh", "Cakupan sedang", "Potongan kaki tinggi",
+        "Potongan kaki standar", "Sisi samping lebar", "Sisi samping sedang",
+        "Karet pinggang lebar", "Karet pinggang tipis"
+      ],
+      "hipster": [
+        "Pinggang rendah", "Pinggang sedang", "Cakupan penuh",
+        "Cakupan sedang", "Potongan kaki rendah", "Potongan kaki standar",
+        "Sisi samping lebar", "Sisi samping sedang", "Pinggiran renda",
+        "Karet pinggang datar"
+      ],
+      "bikini panties": [
+        "Pinggang rendah", "Pinggang sedang", "Cakupan sedang",
+        "Cakupan minimal", "Potongan kaki tinggi", "Potongan kaki standar",
+        "Sisi samping tipis", "Sisi samping sedang", "Tali samping",
+        "Pinggiran renda"
+      ],
+      "boyshorts": [
+        "Pinggang rendah", "Pinggang sedang", "Cakupan penuh",
+        "Potongan kaki pendek", "Potongan kaki lebih panjang",
+        "Sisi samping lebar", "Model pas badan", "Model sedikit longgar",
+        "Karet pinggang lebar", "Karet pinggang datar"
+      ],
+      "seamless panties": [
+        "Pinggang tinggi", "Pinggang sedang", "Pinggang rendah",
+        "Cakupan penuh", "Cakupan sedang", "Potongan kaki tinggi",
+        "Potongan kaki standar", "Tanpa jahitan terlihat",
+        "Tepi potongan laser", "Sambungan rekat datar"
+      ],
+      "high-waist panties": [
+        "Pinggang sangat tinggi", "Pinggang tinggi",
+        "Cakupan penuh", "Cakupan sedang",
+        "Potongan kaki tinggi", "Potongan kaki standar",
+        "Panel perut ganda", "Panel perut halus",
+        "Karet pinggang lebar", "Pinggiran renda"
+      ],
+      "thong": [
+        "Pinggang tinggi", "Pinggang sedang", "Pinggang rendah",
+        "Bagian belakang minimal", "Sisi samping tipis",
+        "Sisi samping sedang", "Tali samping",
+        "Karet pinggang tipis", "Karet pinggang lebar",
+        "Pinggiran renda"
+      ],
+      "g-string": [
+        "Pinggang tinggi", "Pinggang sedang", "Pinggang rendah",
+        "Tali samping sangat tipis", "Tali samping dapat disesuaikan",
+        "Bagian belakang tali tipis", "Karet pinggang tipis",
+        "Pinggiran renda"
+      ],
+      "period panties": [
+        "Pinggang tinggi", "Pinggang sedang", "Pinggang rendah",
+        "Cakupan penuh", "Cakupan sedang",
+        "Panel penyerap penuh", "Panel penyerap bagian tengah",
+        "Lapisan penyerap bertingkat", "Karet pinggang lembut",
+        "Potongan kaki standar"
+      ]
+    };
+
+    const underwearKey = Object.keys(underwearCuts).find(key => n.includes(key));
+    if (underwearKey) return underwearCuts[underwearKey];
+
     if (/celana|legging|shorts|pants|jeans|jogger/.test(n)) return [
       "Pinggang tinggi", "Pinggang sedang", "Pinggang rendah",
       "Kaki celana lurus", "Kaki celana lebar", "Kaki celana mengecil",
