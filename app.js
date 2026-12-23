@@ -31,7 +31,7 @@
   const FORM_FIELD_IDS = [
     "custom-pose", "custom-expression", "custom-location",
     "variation-count", "photorealism-enhance", "custom-instructions",
-    "custom-negative", "image-cycle-phase", "image-cycle-activity"
+    "custom-negative", "image-cycle-phase", "image-cycle-activity", "image-daily-activity"
   ];
 
   function saveStudioState() {
@@ -952,6 +952,9 @@
     const customPose = $("#custom-pose")?.value.trim();
     const customExpression = $("#custom-expression")?.value.trim();
     const customLocation = $("#custom-location")?.value.trim();
+    const dailyActivity = $("#image-daily-activity")?.value.trim();
+
+    const activityPrompt = dailyActivity ? `Daily activity: ${dailyActivity}. Show the character naturally performing this everyday activity in a believable environment.` : "";
 
     const camera = Object.entries(state.camera)
       .filter(([, value]) => value)
@@ -975,6 +978,7 @@
     const parts = [
       `Create a high-quality photorealistic image of the following fictional adult character: ${identity}.`,
       identityLock,
+      activityPrompt,
       $("#photorealism-enhance")?.checked ? PHOTOGRAPHIC_REALISM_PROMPT : "",
       cycleData ? `Fictional menstrual-cycle context: ${cyclePhase}. ${cycleData.description} Mood and visual direction: ${cycleData.mood}. This is a creative narrative choice, not a medical prediction; do not assume every person experiences the same symptoms.` : "",
       cycleActivity ? `Suggested character activity: ${cycleActivity}. Depict this activity naturally and consistently with the selected pose, expression and setting.` : "",
