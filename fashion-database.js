@@ -1,7 +1,7 @@
 
 /*
  * AI STUDIO - MASTER FASHION DATABASE
- * 9 kategori, 109 jenis pakaian.
+ * 10 kategori, 116 jenis pakaian.
  * Digunakan bersama oleh Image Studio dan Video Studio.
  */
 
@@ -134,6 +134,16 @@ const FASHION_DATABASE = {
     "Celana pendek dalaman (safety shorts / cycling shorts)"
   ],
 
+  "Baju Renang / Kolam Renang": [
+    "Baju renang one-piece",
+    "Baju renang two-piece",
+    "Tankini",
+    "Swim dress",
+    "Baju renang lengan panjang",
+    "Rash guard dan celana renang",
+    "Setelan renang muslimah"
+  ],
+
   "Pakaian Tidur & Lingerie": [
     "Babydoll",
     "Chemise",
@@ -153,7 +163,7 @@ if (typeof window !== "undefined") {
   window.TOTAL_FASHION_ITEMS = TOTAL_FASHION_ITEMS;
 }
 
-if (TOTAL_FASHION_ITEMS !== 109) {
+if (TOTAL_FASHION_ITEMS !== 116) {
   throw new Error(
     `Database pakaian tidak sesuai. Ditemukan ${TOTAL_FASHION_ITEMS} item.`
   );
