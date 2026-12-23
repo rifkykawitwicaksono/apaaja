@@ -326,7 +326,16 @@
     </div>
 
     <div class="panel">
-      <button id="generate-prompt" class="primary-btn">✦ Buat Prompt</button>
+      <h3>Continuous Image Story</h3>
+      <p class="muted">Setiap prompt baru melanjutkan adegan sebelumnya. Kamu tetap memilih sendiri aktivitas berikutnya pada bagian Karakter → Kegiatan Sehari-hari.</p>
+      <div class="action-row">
+        <button id="new-image-story" class="secondary-btn" type="button">Mulai Cerita Baru</button>
+      </div>
+      <div id="image-story-timeline" class="story-timeline">
+        <p class="muted">Belum ada slide. Pilih aktivitas, lalu buat prompt pertama.</p>
+      </div>
+      <div class="divider"></div>
+      <button id="generate-prompt" class="primary-btn">✦ Buat Prompt / Slide Berikutnya</button>
 
       <div id="prompt-results" class="prompt-results">
         <p class="muted">Hasil prompt akan muncul di sini setelah kamu menekan tombol Buat Prompt.</p>
