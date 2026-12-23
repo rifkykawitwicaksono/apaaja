@@ -529,3 +529,31 @@ footer p {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* Continuous Image Story */
+.story-timeline {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+.story-slide {
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--purple);
+  border-radius: 10px;
+  background: var(--surface-light);
+}
+.story-slide strong {
+  display: block;
+  font-size: 13px;
+  color: var(--green);
+}
+.story-slide p {
+  margin: 5px 0 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.story-slide .secondary-btn {
+  padding: 8px 12px;
+}
