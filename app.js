@@ -22,6 +22,7 @@
     instructions: [],
     negatives: [],
     generatedPrompts: [],
+    storySlides: [],
     references: []
   };
 
@@ -917,7 +918,7 @@
   }
 
   // PROMPT ASSEMBLER
-  function buildMainPrompt(variation = 1) {
+  function buildMainPrompt(variation = 1, continuityNote = "") {
     const identity = getCharacterDescription();
     const identityLock = getIdentityLockPrompt();
 
@@ -978,6 +979,7 @@
     const parts = [
       `Create a high-quality photorealistic image of the following fictional adult character: ${identity}.`,
       identityLock,
+      continuityNote,
       activityPrompt,
       $("#photorealism-enhance")?.checked ? PHOTOGRAPHIC_REALISM_PROMPT : "",
       cycleData ? `Fictional menstrual-cycle context: ${cyclePhase}. ${cycleData.description} Mood and visual direction: ${cycleData.mood}. This is a creative narrative choice, not a medical prediction; do not assume every person experiences the same symptoms.` : "",
@@ -1028,16 +1030,75 @@
     ].filter(Boolean).join(", ");
   }
 
+  function getStoryContinuityNote() {
+    const previous = state.storySlides[state.storySlides.length - 1];
+    if (!previous) return "";
+    return [
+      "CONTINUOUS IMAGE STORY — THIS IS THE NEXT STILL IMAGE IN THE SAME STORY.",
+      `Previous slide: ${previous.number}. Previous activity: ${previous.activity || "not specified"}.`,
+      `Previous scene: ${previous.location || "not specified"}. Previous outfit: ${previous.outfit || "keep the established outfit"}.`,
+      "Continue from the exact moment after the previous image. Preserve the same adult character identity, face, hairstyle, body proportions, outfit, accessories, location continuity, time of day, lighting direction, and important props unless the new selected activity clearly requires a plausible transition.",
+      "Do not recreate the previous pose or repeat the previous action. Show the newly selected activity as the next chronological moment, with a natural transition in body position and hand placement. Keep all unchanged details consistent."
+    ].join(" ");
+  }
+
+  function renderStoryTimeline() {
+    const container = $("#image-story-timeline");
+    if (!container) return;
+    if (!state.storySlides.length) {
+      container.innerHTML = '<p class="muted">Belum ada slide. Pilih aktivitas, lalu buat prompt pertama.</p>';
+      return;
+    }
+    container.innerHTML = state.storySlides.map(slide => `
+      <article class="story-slide">
+        <strong>Slide ${slide.number}: ${escapeHTML(slide.activity || "Aktivitas tidak ditentukan")}</strong>
+        <p>${escapeHTML([slide.location, slide.outfit].filter(Boolean).join(" · ") || "Detail adegan mengikuti prompt.")}</p>
+        <button class="secondary-btn" type="button" data-copy-story="${slide.number}">Salin prompt slide</button>
+      </article>
+    `).join("");
+    container.querySelectorAll("[data-copy-story]").forEach(button => {
+      button.addEventListener("click", () => {
+        const slide = state.storySlides.find(item => item.number === Number(button.dataset.copyStory));
+        if (slide) copyText(slide.prompt);
+      });
+    });
+  }
+
+  function startNewImageStory() {
+    if (state.storySlides.length && !confirm("Mulai cerita baru? Riwayat slide cerita saat ini akan dihapus.")) return;
+    state.storySlides = [];
+    state.generatedPrompts = [];
+    renderStoryTimeline();
+    renderPromptResults();
+    saveStudioState();
+  }
+
   function generatePrompts() {
     const count = Number($("#variation-count")?.value || 1);
-
+    const continuityNote = getStoryContinuityNote();
     state.generatedPrompts = Array.from({ length: count }, (_, index) => ({
       number: index + 1,
-      main: buildMainPrompt(index + 1),
+      main: buildMainPrompt(index + 1, continuityNote),
       negative: buildNegativePrompt()
     }));
 
+    const activity = $("#image-daily-activity")?.value.trim() || "";
+    const location = [state.selectedLocations.join(", "), $("#custom-location")?.value.trim()].filter(Boolean).join(", ");
+    const outfit = state.selectedFashion.map(item => item.name).filter(Boolean).join(", ");
+    const firstPrompt = state.generatedPrompts[0];
+    state.storySlides.push({
+      number: state.storySlides.length + 1,
+      activity,
+      location,
+      outfit,
+      prompt: firstPrompt.main,
+      negative: firstPrompt.negative,
+      createdAt: new Date().toISOString()
+    });
+
     renderPromptResults();
+    renderStoryTimeline();
+    saveStudioState();
   }
 
   function renderPromptResults() {
@@ -1235,7 +1296,9 @@
     renderCamera();
     renderPromptSettings();
     renderImageCycleOptions();
+    renderStoryTimeline();
     $("#image-cycle-phase")?.addEventListener("change", renderImageCycleOptions);
+    $("#new-image-story")?.addEventListener("click", startNewImageStory);
 
     setupNavigation();
     initWardrobeTransfer();
